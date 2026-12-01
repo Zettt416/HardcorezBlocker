@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,23 +47,31 @@ fun SplashScreen(
     onTimeout: () -> Unit
 ) {
     val strings = LocalAppStrings.current
+    val context = LocalContext.current
+    val versionName = remember(context) {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.4"
+        } catch (_: Exception) {
+            "1.0.4"
+        }
+    }
     var startAnimation by remember { mutableStateOf(false) }
 
     val scale by animateFloatAsState(
         targetValue = if (startAnimation) 1.0f else 0.72f,
-        animationSpec = tween(durationMillis = 750, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = 600, easing = FastOutSlowInEasing),
         label = "splash_logo_scale"
     )
 
     val alpha by animateFloatAsState(
         targetValue = if (startAnimation) 1.0f else 0.0f,
-        animationSpec = tween(durationMillis = 700, easing = LinearEasing),
+        animationSpec = tween(durationMillis = 550, easing = LinearEasing),
         label = "splash_logo_alpha"
     )
 
     LaunchedEffect(Unit) {
         startAnimation = true
-        delay(1300)
+        delay(850)
         onTimeout()
     }
 
@@ -120,7 +129,7 @@ fun SplashScreen(
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "v1.0.3",
+                text = "v$versionName",
                 color = TextMuted.copy(alpha = 0.7f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold

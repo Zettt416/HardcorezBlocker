@@ -180,10 +180,10 @@ fun InboxScreen(
                     IconButton(
                         onClick = onRefresh,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(DarkSurfaceElevated)
-                            .border(1.dp, DarkBorder, RoundedCornerShape(10.dp))
-                            .size(38.dp)
+                            .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
+                            .size(42.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
@@ -198,9 +198,9 @@ fun InboxScreen(
 
         if (threatCount > 0 && selectedFilter != InboxFilter.THREATS_ONLY) {
             Card(
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = DangerRed.copy(alpha = 0.12f)),
-                border = androidx.compose.foundation.BorderStroke(1.2.dp, DangerRed.copy(alpha = 0.55f)),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = DangerRed.copy(alpha = 0.10f)),
+                border = androidx.compose.foundation.BorderStroke(1.dp, DangerRed.copy(alpha = 0.45f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 12.dp)
@@ -773,31 +773,32 @@ private fun CalmSmsCard(
 
     val borderColor = when {
         isSelected -> PrimaryBlue
-        isThreat -> DangerRed.copy(alpha = 0.60f)
-        !message.isRead -> PrimaryBlue.copy(alpha = 0.50f)
+        isThreat -> DangerRed.copy(alpha = 0.50f)
+        !message.isRead -> PrimaryBlue.copy(alpha = 0.40f)
         else -> DarkBorder
     }
 
     val cardBg = when {
         isSelected -> DarkSurfaceVariant
-        isThreat -> DangerRed.copy(alpha = 0.08f)
+        isThreat -> DangerRed.copy(alpha = 0.06f)
         !message.isRead -> DarkSurfaceElevated
-        else -> DarkSurfaceElevated.copy(alpha = 0.65f)
+        else -> DarkSurfaceElevated
     }
 
     val strings = LocalAppStrings.current
     Card(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = cardBg),
-        border = androidx.compose.foundation.BorderStroke(if (isThreat || isSelected || !message.isRead) 1.5.dp else 1.dp, borderColor),
+        border = androidx.compose.foundation.BorderStroke(if (isThreat || isSelected) 1.2.dp else 1.dp, borderColor),
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
             .clickable { onClick() }
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.Top
         ) {
 
@@ -812,7 +813,7 @@ private fun CalmSmsCard(
                         checkedColor = PrimaryBlue,
                         uncheckedColor = TextMuted
                     ),
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(24.dp)
                 )
 
                 Box(
@@ -935,9 +936,9 @@ private fun CalmSmsCard(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = strings.inboxUnreadBadge.uppercase(),
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    text = strings.inboxUnreadBadge,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
                                     color = if (isThreat) DangerRed else PrimaryBlue
                                 )
                             }
@@ -1018,13 +1019,13 @@ private fun CalmSmsCard(
 
                         IconButton(
                             onClick = onDeleteSingle,
-                            modifier = Modifier.size(28.dp)
+                            modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.DeleteOutline,
                                 contentDescription = strings.delete,
                                 tint = TextMuted,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier.size(18.dp)
                             )
                         }
                     }

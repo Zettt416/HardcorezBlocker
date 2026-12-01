@@ -68,21 +68,20 @@ fun SettingsScreen(
         Text(
             text = strings.settingsSecTheme,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                 .padding(bottom = 18.dp)
+                .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = strings.settingsThemeVisualMode,
                     color = TextPrimary,
@@ -106,7 +105,8 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(4.dp)
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         listOf(
                             Triple(AppThemeMode.LIGHT, strings.settingsThemeLight, Icons.Default.LightMode),
@@ -118,21 +118,16 @@ fun SettingsScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clip(RoundedCornerShape(9.dp))
-                                    .background(if (isSelected) PrimaryBlue.copy(alpha = 0.15f) else Color.Transparent)
-                                    .border(
-                                        width = if (isSelected) 1.dp else 0.dp,
-                                        color = if (isSelected) PrimaryBlue.copy(alpha = 0.45f) else Color.Transparent,
-                                        shape = RoundedCornerShape(9.dp)
-                                    )
+                                    .background(if (isSelected) PrimaryBlue else Color.Transparent)
                                     .clickable { viewModel.setThemeMode(mode) }
-                                    .padding(vertical = 8.dp),
+                                    .padding(vertical = 10.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
                                         imageVector = icon,
                                         contentDescription = null,
-                                        tint = if (isSelected) PrimaryBlue else TextSecondary,
+                                        tint = if (isSelected) Color.White else TextSecondary,
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
@@ -140,7 +135,7 @@ fun SettingsScreen(
                                         text = label,
                                         fontSize = 12.sp,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isSelected) PrimaryBlue else TextSecondary
+                                        color = if (isSelected) Color.White else TextSecondary
                                     )
                                 }
                             }
@@ -153,21 +148,20 @@ fun SettingsScreen(
         Text(
             text = strings.settingsSecLanguage,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                 .padding(bottom = 18.dp)
+                .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = strings.settingsLanguageTitle,
                     color = TextPrimary,
@@ -191,7 +185,8 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(4.dp)
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         listOf(
                             Pair(AppLanguage.INDONESIAN, strings.settingsLangId),
@@ -202,12 +197,7 @@ fun SettingsScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clip(RoundedCornerShape(9.dp))
-                                    .background(if (isSelected) PrimaryBlue.copy(alpha = 0.15f) else Color.Transparent)
-                                    .border(
-                                        width = if (isSelected) 1.dp else 0.dp,
-                                        color = if (isSelected) PrimaryBlue.copy(alpha = 0.45f) else Color.Transparent,
-                                        shape = RoundedCornerShape(9.dp)
-                                    )
+                                    .background(if (isSelected) PrimaryBlue else Color.Transparent)
                                     .clickable { viewModel.setLanguage(lang) }
                                     .padding(vertical = 10.dp),
                                 contentAlignment = Alignment.Center
@@ -216,7 +206,7 @@ fun SettingsScreen(
                                     text = label,
                                     fontSize = 13.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isSelected) PrimaryBlue else TextSecondary
+                                    color = if (isSelected) Color.White else TextSecondary
                                 )
                             }
                         }
@@ -228,21 +218,20 @@ fun SettingsScreen(
         Text(
             text = strings.settingsSecPermissions,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                 .padding(bottom = 18.dp)
+                .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 PermissionStatusRow(
                     title = strings.settingsPermRole,
                     description = strings.onbPermRoleDesc,
@@ -298,21 +287,20 @@ fun SettingsScreen(
         Text(
             text = strings.settingsSecFilters,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                 .padding(bottom = 18.dp)
+                .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 SettingSwitchRow(
                     title = strings.settingsForeignTitle,
                     description = strings.settingsForeignDesc,
@@ -339,20 +327,19 @@ fun SettingsScreen(
         Text(
             text = strings.settingsSecNotificationControl,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 18.dp)
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
 
                 SettingSwitchRow(
                     title = strings.settingsNotifyTitle,
@@ -483,32 +470,31 @@ fun SettingsScreen(
         Text(
             text = strings.settingsSecBackup,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
 
         val (appVersionText, lastUpdateText) = remember(context) {
             try {
                 val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-                val vName = pInfo.versionName ?: "1.0.3"
+                val vName = pInfo.versionName ?: "1.0.4"
                 val vCode = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pInfo)
                 val sdf = java.text.SimpleDateFormat("dd MMM yyyy, HH:mm", java.util.Locale.getDefault())
                 val updatedStr = sdf.format(java.util.Date(pInfo.lastUpdateTime))
                 "v$vName (Build $vCode)" to updatedStr
             } catch (_: Exception) {
-                "v1.0.3 (Build 4)" to "15 Nov 2026"
+                "v1.0.4 (Build 5)" to "01 Des 2026"
             }
         }
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                 .padding(bottom = 28.dp)
+                .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

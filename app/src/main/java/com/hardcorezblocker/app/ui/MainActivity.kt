@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -261,13 +262,12 @@ fun MainAppScreen(
         containerColor = DarkBackground,
         contentWindowInsets = WindowInsets.safeDrawing,
         bottomBar = {
-            NavigationBar(
-                containerColor = DarkSurfaceElevated,
-                tonalElevation = 0.dp,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
-                    .border(1.dp, DarkBorder, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
-            ) {
+            Column {
+                HorizontalDivider(color = DarkBorder, thickness = 1.dp)
+                NavigationBar(
+                    containerColor = DarkSurfaceElevated,
+                    tonalElevation = 0.dp
+                ) {
                 listOf(NavigationTab.DASHBOARD, NavigationTab.INBOX, NavigationTab.RULES, NavigationTab.LOGS, NavigationTab.SETTINGS).forEach { tab ->
                     val isSelected = selectedTab == tab
                     val tabTitle = tab.getTitle(strings)
@@ -313,7 +313,7 @@ fun MainAppScreen(
                                 Icon(
                                     imageVector = tab.icon,
                                     contentDescription = tabTitle,
-                                    modifier = Modifier.size(21.dp)
+                                    modifier = Modifier.size(22.dp)
                                 )
                             }
                         },
@@ -321,7 +321,7 @@ fun MainAppScreen(
                             Text(
                                 text = tabTitle,
                                 fontSize = 11.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
@@ -329,10 +329,11 @@ fun MainAppScreen(
                             selectedTextColor = PrimaryBlue,
                             unselectedIconColor = TextMuted,
                             unselectedTextColor = TextSecondary,
-                            indicatorColor = PrimaryBlue.copy(alpha = 0.14f)
+                            indicatorColor = PrimaryBlue.copy(alpha = 0.12f)
                         )
                     )
                 }
+            }
             }
         }
     ) { innerPadding ->

@@ -283,14 +283,15 @@ fun RuleGuidelineCard(
 
     Card(
         colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = modifier
             .fillMaxWidth()
-            .border(1.dp, if (isExpanded) PrimaryBlue.copy(alpha = 0.35f) else DarkBorder, RoundedCornerShape(12.dp))
+            .border(1.dp, if (isExpanded) PrimaryBlue.copy(alpha = 0.45f) else DarkBorder, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable { isExpanded = !isExpanded }
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -408,9 +409,9 @@ private fun GuidelineItemRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(DarkSurfaceVariant.copy(alpha = 0.5f))
-            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(DarkSurfaceVariant.copy(alpha = 0.6f))
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -456,13 +457,13 @@ fun RuleItemCard(
 
     Card(
         colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
+            .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
@@ -581,7 +582,6 @@ fun RuleItemCard(
             Switch(
                 checked = rule.isEnabled,
                 onCheckedChange = onToggle,
-                modifier = Modifier.scale(0.82f),
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
                     checkedTrackColor = ShieldActive,
@@ -595,7 +595,7 @@ fun RuleItemCard(
             IconButton(
                 onClick = onDelete,
                 modifier = Modifier
-                    .size(34.dp)
+                    .size(40.dp)
                     .clip(CircleShape)
                     .background(DarkSurfaceVariant.copy(alpha = 0.6f))
             ) {

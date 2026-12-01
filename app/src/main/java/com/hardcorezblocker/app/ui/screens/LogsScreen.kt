@@ -146,10 +146,10 @@ fun LogsScreen(
                     IconButton(
                         onClick = { viewModel.refreshLogs() },
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(DarkSurfaceElevated)
-                            .border(1.dp, DarkBorder, RoundedCornerShape(10.dp))
-                            .size(38.dp)
+                            .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
+                            .size(42.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
@@ -501,7 +501,7 @@ fun LogItemCard(
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, accentColor.copy(alpha = 0.25f), RoundedCornerShape(16.dp))
+            .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
             .clip(RoundedCornerShape(16.dp))
             .clickable { onClick() }
     ) {
@@ -511,8 +511,7 @@ fun LogItemCard(
                     modifier = Modifier
                         .size(42.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(accentColor.copy(alpha = 0.14f))
-                        .border(1.dp, accentColor.copy(alpha = 0.35f), RoundedCornerShape(12.dp)),
+                        .background(accentColor.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -658,20 +657,20 @@ fun LogItemCard(
                             .clickable { onCopyNumber(log.senderOrNumber) }
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = strings.logDetailCopyNumberBtn,
                                 tint = TextSecondary,
-                                modifier = Modifier.size(13.dp)
+                                modifier = Modifier.size(14.dp)
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
                             Text(
                                 text = strings.logDetailCopyNumberBtn,
                                 color = TextSecondary,
-                                fontSize = 11.sp,
+                                fontSize = 11.5.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
@@ -686,14 +685,14 @@ fun LogItemCard(
                             .clickable { onDeleteLog(log.id) }
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
                                 imageVector = Icons.Default.DeleteOutline,
                                 contentDescription = strings.logDetailDeleteBtn,
                                 tint = DangerRed,
-                                modifier = Modifier.size(13.dp)
+                                modifier = Modifier.size(14.dp)
                             )
                         }
                     }

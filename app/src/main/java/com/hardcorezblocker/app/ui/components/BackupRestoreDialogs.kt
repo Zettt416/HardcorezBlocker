@@ -107,7 +107,7 @@ fun ExportSuccessDialog(
                             clipboard.setPrimaryClip(ClipData.newPlainText("HardcorezBlocker Rules", jsonText))
                             Toast.makeText(context, strings.backupCopiedToast, Toast.LENGTH_SHORT).show()
                         },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                     ) {
@@ -119,7 +119,7 @@ fun ExportSuccessDialog(
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
                     ) {
                         Text(strings.done, fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -237,11 +237,31 @@ fun ImportRulesDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 val (statusColor, statusText) = when {
-                    parsedCount > 0 -> Pair(ShieldActive, "✅ $parsedCount rules detected")
-                    parsedCount == -1 -> Pair(DangerRed, "⚠️ Invalid JSON array format")
+                    parsedCount > 0 -> Pair(ShieldActive, strings.importDetectedCount(parsedCount))
+                    parsedCount == -1 -> Pair(DangerRed, strings.importInvalidJson)
                     else -> Pair(TextMuted, "...")
                 }
-                Text(text = statusText, color = statusColor, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    if (parsedCount > 0) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = null,
+                            tint = ShieldActive,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    } else if (parsedCount == -1) {
+                        Icon(
+                            imageVector = Icons.Default.ErrorOutline,
+                            contentDescription = null,
+                            tint = DangerRed,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
+                    Text(text = statusText, color = statusColor, fontSize = 11.5.sp, fontWeight = FontWeight.Medium)
+                }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -287,7 +307,7 @@ fun ImportRulesDialog(
                         },
                         enabled = parsedCount > 0,
                         colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                     ) {
                         Text(strings.importNowBtn, fontSize = 12.sp, fontWeight = FontWeight.Bold)

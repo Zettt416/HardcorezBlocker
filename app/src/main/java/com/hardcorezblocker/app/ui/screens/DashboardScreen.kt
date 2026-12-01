@@ -265,14 +265,14 @@ fun DashboardScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            shieldColor.copy(alpha = if (isShieldActive) 0.18f else 0.08f),
+                            shieldColor.copy(alpha = if (isShieldActive) 0.10f else 0.04f),
                             DarkSurfaceElevated
                         )
                     )
                 )
                 .border(
-                    width = if (isShieldActive) 1.5.dp else 1.dp,
-                    color = if (isShieldActive) shieldColor.copy(alpha = 0.50f) else DarkBorder,
+                    width = 1.dp,
+                    color = if (isShieldActive) shieldColor.copy(alpha = 0.35f) else DarkBorder,
                     shape = RoundedCornerShape(20.dp)
                 )
         ) {
@@ -288,17 +288,17 @@ fun DashboardScreen(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(52.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(shieldColor.copy(alpha = 0.16f))
-                            .border(1.5.dp, shieldColor.copy(alpha = 0.45f), RoundedCornerShape(16.dp)),
+                            .size(50.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(shieldColor.copy(alpha = 0.14f))
+                            .border(1.dp, shieldColor.copy(alpha = 0.35f), RoundedCornerShape(14.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = if (isShieldActive) Icons.Default.Shield else Icons.Default.SecurityUpdateWarning,
                             contentDescription = "Shield",
                             tint = shieldColor,
-                            modifier = Modifier.size(28.dp)
+                            modifier = Modifier.size(26.dp)
                         )
                     }
 
@@ -309,7 +309,7 @@ fun DashboardScreen(
                             text = if (isShieldActive) strings.dashProtectionActive else strings.dashProtectionInactive,
                             color = TextPrimary,
                             fontSize = 17.sp,
-                            fontWeight = FontWeight.ExtraBold
+                            fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(3.dp))
                         Text(
@@ -358,11 +358,10 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = strings.dashModeTitle.uppercase(Locale.ROOT),
-                        color = TextMuted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.8.sp
+                        text = strings.dashModeTitle,
+                        color = TextSecondary,
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
 
                     if (isShieldActive) {
@@ -567,7 +566,6 @@ fun DashboardScreen(
                 title = strings.calls,
                 count = totalBlockedCalls.toString(),
                 subtitle = strings.dashStatBlockedCalls,
-                actionHint = "${strings.tabLogs} ➜",
                 icon = Icons.AutoMirrored.Filled.PhoneMissed,
                 color = DangerRed,
                 onClick = { onNavigateToLogsWithFilter(TargetChannel.CALL_ONLY) },
@@ -577,7 +575,6 @@ fun DashboardScreen(
                 title = strings.sms,
                 count = totalBlockedSms.toString(),
                 subtitle = strings.dashStatBlockedSms,
-                actionHint = "${strings.tabInbox} ➜",
                 icon = Icons.Default.SecurityUpdateWarning,
                 color = WarningAmber,
                 onClick = { onNavigateToTab(NavigationTab.INBOX) },
@@ -587,7 +584,6 @@ fun DashboardScreen(
                 title = strings.tabRules,
                 count = activeRulesCount.toString(),
                 subtitle = strings.dashStatActiveRules,
-                actionHint = "${strings.tabRules} ➜",
                 icon = Icons.AutoMirrored.Filled.Rule,
                 color = PrimaryBlue,
                 onClick = { onNavigateToTab(NavigationTab.RULES) },
@@ -603,35 +599,48 @@ fun DashboardScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = strings.dashRecentActivity.uppercase(Locale.ROOT),
+                text = strings.dashRecentActivity,
                 color = TextSecondary,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.8.sp
+                fontSize = 12.5.sp,
+                fontWeight = FontWeight.SemiBold
             )
 
             if (logs.isNotEmpty()) {
-                Text(
-                    text = "${strings.dashViewAll} ➜",
-                    color = PrimaryBlue,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clickable { onNavigateToLogsWithFilter(null) }
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { onNavigateToLogsWithFilter(null) }
+                        .padding(horizontal = 6.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = strings.dashViewAll,
+                        color = PrimaryBlue,
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = null,
+                        tint = PrimaryBlue,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
             }
         }
 
         if (logs.isEmpty()) {
             Card(
                 colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                     .padding(bottom = 16.dp)
+                    .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
             ) {
                 Row(
-                    modifier = Modifier.padding(14.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
@@ -659,8 +668,8 @@ fun DashboardScreen(
                         Text(
                             text = strings.dashDeviceProtected,
                             color = TextSecondary,
-                            fontSize = 11.sp,
-                            lineHeight = 15.sp
+                            fontSize = 11.5.sp,
+                            lineHeight = 16.sp
                         )
                     }
                 }
@@ -668,13 +677,13 @@ fun DashboardScreen(
         } else {
             Card(
                 colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
                     .padding(bottom = 16.dp)
+                    .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
             ) {
-                Column(modifier = Modifier.padding(12.dp)) {
+                Column(modifier = Modifier.padding(14.dp)) {
                     val recentLogs = logs.take(3)
                     recentLogs.forEachIndexed { index, log ->
                         val isCallLog = log.channel == TargetChannel.CALL_ONLY || log.channel == TargetChannel.BOTH
@@ -697,11 +706,10 @@ fun DashboardScreen(
         }
 
         Text(
-            text = strings.dashQuickActions.uppercase(Locale.ROOT),
+            text = strings.dashQuickActions,
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 8.dp)
@@ -743,7 +751,6 @@ private fun InteractiveStatCard(
     title: String,
     count: String,
     subtitle: String,
-    actionHint: String,
     icon: ImageVector,
     color: Color,
     onClick: () -> Unit,
@@ -753,21 +760,13 @@ private fun InteractiveStatCard(
         onClick = onClick,
         colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
         shape = RoundedCornerShape(16.dp),
-        border = androidx.compose.foundation.BorderStroke(1.2.dp, color.copy(alpha = 0.28f)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
         modifier = modifier
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            color.copy(alpha = 0.08f),
-                            Color.Transparent
-                        )
-                    )
-                )
-                .padding(12.dp)
+                .padding(14.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -776,10 +775,9 @@ private fun InteractiveStatCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(34.dp)
+                        .size(32.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(color.copy(alpha = 0.14f))
-                        .border(1.dp, color.copy(alpha = 0.32f), RoundedCornerShape(10.dp)),
+                        .background(color.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -789,36 +787,30 @@ private fun InteractiveStatCard(
                         modifier = Modifier.size(18.dp)
                     )
                 }
-                Surface(
-                    shape = RoundedCornerShape(6.dp),
-                    color = color.copy(alpha = 0.10f)
-                ) {
-                    Text(
-                        text = actionHint,
-                        color = color,
-                        fontSize = 9.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
-                    )
-                }
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = null,
+                    tint = TextMuted,
+                    modifier = Modifier.size(16.dp)
+                )
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = count,
                 color = TextPrimary,
-                fontWeight = FontWeight.ExtraBold,
+                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
                 fontSize = 24.sp
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(3.dp))
             Text(
                 text = subtitle,
                 color = TextSecondary,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
                 maxLines = 2,
                 minLines = 2,
-                lineHeight = 13.5.sp
+                lineHeight = 14.5.sp
             )
         }
     }
@@ -926,22 +918,21 @@ private fun QuickShortcutCard(
     Card(
         onClick = onClick,
         colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-        shape = RoundedCornerShape(14.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, accentColor.copy(alpha = 0.30f)),
+        shape = RoundedCornerShape(16.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
         modifier = modifier
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(13.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(accentColor.copy(alpha = 0.15f))
-                    .border(1.dp, accentColor.copy(alpha = 0.35f), RoundedCornerShape(10.dp)),
+                    .background(accentColor.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(

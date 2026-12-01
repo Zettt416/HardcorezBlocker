@@ -57,12 +57,12 @@ fun AppSearchBar(
     Box(
         modifier = modifier
             .height(46.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(DarkSurfaceElevated)
             .border(
-                width = if (query.isNotEmpty()) 1.5.dp else 1.dp,
-                color = if (query.isNotEmpty()) PrimaryBlue.copy(alpha = 0.55f) else DarkBorder,
-                shape = RoundedCornerShape(14.dp)
+                width = 1.dp,
+                color = if (query.isNotEmpty()) PrimaryBlue.copy(alpha = 0.65f) else DarkBorder,
+                shape = RoundedCornerShape(12.dp)
             )
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.CenterStart
@@ -83,7 +83,7 @@ fun AppSearchBar(
                     Text(
                         text = placeholder,
                         color = TextMuted,
-                        fontSize = 13.5.sp,
+                        fontSize = 14.sp,
                         maxLines = 1
                     )
                 }
@@ -93,7 +93,7 @@ fun AppSearchBar(
                     singleLine = true,
                     textStyle = TextStyle(
                         color = TextPrimary,
-                        fontSize = 13.5.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
                     ),
                     cursorBrush = SolidColor(PrimaryBlue),
@@ -127,12 +127,12 @@ fun AppFilterButton(
     Box(
         modifier = modifier
             .size(46.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (isActive) PrimaryBlue.copy(alpha = 0.16f) else DarkSurfaceElevated)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (isActive) PrimaryBlue.copy(alpha = 0.14f) else DarkSurfaceElevated)
             .border(
-                if (isActive) 1.5.dp else 1.dp,
-                if (isActive) PrimaryBlue.copy(alpha = 0.6f) else DarkBorder,
-                RoundedCornerShape(14.dp)
+                1.dp,
+                if (isActive) PrimaryBlue.copy(alpha = 0.65f) else DarkBorder,
+                RoundedCornerShape(12.dp)
             )
             .clickable { onClick() },
         contentAlignment = Alignment.Center
@@ -218,7 +218,7 @@ fun AppHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 8.dp, bottom = 12.dp),
+            .padding(top = 8.dp, bottom = 14.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -235,7 +235,8 @@ fun AppHeader(
                     text = title,
                     color = TextPrimary,
                     fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.3).sp
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
@@ -340,27 +341,29 @@ fun AppFilterChip(
     hasAlert: Boolean = false
 ) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         color = when {
-            isSelected -> accentColor.copy(alpha = 0.22f)
-            hasAlert -> DangerRed.copy(alpha = 0.10f)
-            unreadCount > 0 -> accentColor.copy(alpha = 0.10f)
+            isSelected -> accentColor.copy(alpha = 0.14f)
+            hasAlert -> DangerRed.copy(alpha = 0.08f)
+            unreadCount > 0 -> accentColor.copy(alpha = 0.08f)
             else -> DarkSurfaceElevated
         },
         border = androidx.compose.foundation.BorderStroke(
-            width = if (isSelected) 1.5.dp else if (hasAlert || unreadCount > 0) 1.2.dp else 1.dp,
+            width = 1.dp,
             color = when {
-                isSelected -> accentColor
-                hasAlert -> DangerRed.copy(alpha = 0.65f)
-                unreadCount > 0 -> accentColor.copy(alpha = 0.50f)
+                isSelected -> accentColor.copy(alpha = 0.7f)
+                hasAlert -> DangerRed.copy(alpha = 0.50f)
+                unreadCount > 0 -> accentColor.copy(alpha = 0.45f)
                 else -> DarkBorder
             }
         ),
-        modifier = modifier.clickable { onClick() }
+        modifier = modifier
+            .clip(RoundedCornerShape(20.dp))
+            .clickable { onClick() }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.5.dp)
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
         ) {
             if (unreadCount > 0) {
                 Box(
@@ -439,19 +442,19 @@ fun AppSafetyBadge(
     }
 
     Surface(
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(6.dp),
         color = bg,
-        border = androidx.compose.foundation.BorderStroke(1.dp, textCol.copy(alpha = 0.40f)),
+        border = androidx.compose.foundation.BorderStroke(0.8.dp, textCol.copy(alpha = 0.35f)),
         modifier = modifier
     ) {
         Text(
             text = label,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 10.5.sp,
+            fontWeight = FontWeight.SemiBold,
             color = textCol,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
         )
     }
 }

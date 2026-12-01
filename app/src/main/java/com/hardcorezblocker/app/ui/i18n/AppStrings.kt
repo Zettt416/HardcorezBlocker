@@ -53,6 +53,17 @@ interface Strings {
     val onbModeSmartTitle: String
     val onbModeSmartDesc: String
     val onbModeSmartBest: String
+    val onbWhitelistTipTitle: String
+    val onbWhitelistTipDesc: String
+
+    val onbStepHistoryTitle: String
+    val onbStepHistorySubtitle: String
+    val onbHistoryCard1Title: String
+    val onbHistoryCard1Desc: String
+    val onbHistoryCard2Title: String
+    val onbHistoryCard2Desc: String
+    val onbHistoryCard3Title: String
+    val onbHistoryCard3Desc: String
 
     val onbStep3Title: String
     val onbStep3Subtitle: String
@@ -62,6 +73,10 @@ interface Strings {
     val onbPermContactsDesc: String
     val onbPermSmsTitle: String
     val onbPermSmsDesc: String
+    val onbPermDefaultSmsTitle: String
+    val onbPermDefaultSmsDesc: String
+    val onbPermNotifAccessTitle: String
+    val onbPermNotifAccessDesc: String
 
     val dashHeaderSubtitle: String
     val dashProtectionActive: String
@@ -345,6 +360,8 @@ interface Strings {
     val importAppendCheckbox: String
     val importNowBtn: String
     val importEmptyToast: String
+    val importDetectedCount: (Int) -> String
+    val importInvalidJson: String
 
     val notifCallBlockedTitle: (String) -> String
     val notifCallBlockedReason: (String) -> String
@@ -411,19 +428,34 @@ object IndonesianStrings : Strings {
     override val onbModeSmartTitle = "Mode Smart (Berbasis Aturan)"
     override val onbModeSmartDesc = "Hanya memblokir nomor dan kata kunci yang Anda masukkan ke daftar aturan (Blacklist, Awalan/Prefix, dan Kata Kunci SMS)."
     override val onbModeSmartBest = "Ideal jika sering menerima kurir / pesanan baru"
+    override val onbWhitelistTipTitle = "Tips Whitelist & Cakupan"
+    override val onbWhitelistTipDesc = "Simpan nomor kurir atau kenalan ke Buku Kontak untuk meloloskannya otomatis. Aplikasi ini melindungi Panggilan Seluler & SMS (tidak memblokir WhatsApp/VoIP)."
+
+    override val onbStepHistoryTitle = "Riwayat Panggilan & Karantina SMS"
+    override val onbStepHistorySubtitle = "Pantau setiap panggilan dan pesan yang dicegat lengkap dengan alasannya."
+    override val onbHistoryCard1Title = "Riwayat Panggilan Diblokir"
+    override val onbHistoryCard1Desc = "Setiap nomor yang ditolak tercatat otomatis di tab Riwayat. Ketuk untuk melihat alasan, simpan ke Kontak, telepon balik, atau masukkan ke Blacklist."
+    override val onbHistoryCard2Title = "Karantina SMS & Salin OTP 1-Ketuk"
+    override val onbHistoryCard2Desc = "SMS phishing, tautan APK berbahaya, dan promo dipisahkan otomatis, sedangkan kode OTP resmi bisa disalin dengan sekali ketuk."
+    override val onbHistoryCard3Title = "Simulator Uji Aturan"
+    override val onbHistoryCard3Desc = "Uji nomor telepon atau isi teks SMS langsung di tab Aturan untuk melihat apakah pesan akan diloloskan atau diblokir."
 
     override val onbStep3Title = "Izin & Hak Akses Sistem"
-    override val onbStep3Subtitle = "HardcorezBlocker membutuhkan 3 izin resmi Android untuk dapat bertindak sebagai perisai pemblokir panggilan dan SMS."
+    override val onbStep3Subtitle = "HardcorezBlocker memerlukan izin resmi Android berikut agar pemblokiran panggilan dan SMS berjalan optimal di level sistem."
     override val onbPermRoleTitle = "Peran Call Screening Resmi"
     override val onbPermRoleDesc = "Memberi wewenang ke sistem Android untuk menolak panggilan telepon spam sebelum perangkat Anda berdering."
     override val onbPermContactsTitle = "Buku Kontak (Hanya Baca)"
     override val onbPermContactsDesc = "Memastikan panggilan dari keluarga, teman, dan rekan kerja yang tersimpan selalu lolos tanpa terganggu."
     override val onbPermSmsTitle = "Akses Penerimaan SMS"
     override val onbPermSmsDesc = "Menganalisis tautan phishing, paket APK scam kurir, dan kata kunci penipuan secara lokal."
+    override val onbPermDefaultSmsTitle = "Aplikasi SMS Utama (Default SMS)"
+    override val onbPermDefaultSmsDesc = "Memungkinkan pencegatan SMS promo & scam langsung di level sistem serta balas/kirim SMS langsung dari aplikasi."
+    override val onbPermNotifAccessTitle = "Akses Notifikasi (Opsional)"
+    override val onbPermNotifAccessDesc = "Menyembunyikan notifikasi push SMS spam/promo dari Google Messages sesuai pengaturan notifikasi Anda."
 
     override val dashHeaderSubtitle = "Perisai Panggilan & SMS Spam Aktif"
-    override val dashProtectionActive = "PROTEKSI AKTIF"
-    override val dashProtectionInactive = "PROTEKSI NONAKTIF"
+    override val dashProtectionActive = "Proteksi Aktif"
+    override val dashProtectionInactive = "Proteksi Nonaktif"
     override val dashDeviceProtected = "Perangkat Terlindungi Mutlak"
     override val dashProtectionPaused = "Proteksi Sedang Dijeda"
     override val dashTapToDisable = "Ketuk untuk menjeda proteksi"
@@ -434,7 +466,7 @@ object IndonesianStrings : Strings {
     override val dashDefaultSmsAlertTitle = "Aplikasi SMS Utama Belum Aktif"
     override val dashDefaultSmsAlertDesc = "Jadikan HardcorezBlocker sebagai aplikasi SMS utama agar SMS promosi (tsurvey, guardian ID, dll) & penipuan dicegat langsung di tingkat sistem tanpa dimunculkan Google Messages."
     override val dashGrantDefaultSms = "Jadikan SMS Utama"
-    override val dashModeTitle = "MODE PROTEKSI AKTIF"
+    override val dashModeTitle = "Mode proteksi"
     override val dashModeHardcore = "Hardcore (Hanya Kontak)"
     override val dashModeHardcoreTitle = "Hardcore"
     override val dashModeHardcoreSub = "Hanya Kontak"
@@ -449,12 +481,12 @@ object IndonesianStrings : Strings {
     override val dashStatBlockedSms = "SMS Dikarantina"
     override val dashStatActiveRules = "Aturan Aktif"
     override val dashStatWhitelist = "Kontak Lolos"
-    override val dashQuickActions = "AKSI CEPAT"
+    override val dashQuickActions = "Aksi cepat"
     override val dashActionAddRule = "Tambah Aturan"
     override val dashActionCheckSms = "Karantina SMS"
     override val dashActionTestNumber = "Uji Aturan"
     override val dashActionSystemStatus = "Status Sistem"
-    override val dashRecentActivity = "AKTIVITAS TERBARU"
+    override val dashRecentActivity = "Aktivitas terbaru"
     override val dashViewAll = "Lihat Semua"
     override val dashNoRecentActivity = "Belum ada aktivitas ancaman"
     override val dashCallBlockedTag = "Panggilan"
@@ -482,7 +514,7 @@ object IndonesianStrings : Strings {
     override val inboxDeleteConfirmMsg = "Pesan SMS yang dipilih akan dihapus secara permanen dari perangkat Anda."
     override val inboxMarkAllRead = "Tandai Dibaca"
     override val toastAllRead = "Semua pesan ditandai telah dibaca"
-    override val inboxThreatBannerTitle: (Int) -> String = { count -> "🚨 $count Pesan Bahaya / Scam Terdeteksi" }
+    override val inboxThreatBannerTitle: (Int) -> String = { count -> "$count pesan bahaya terdeteksi" }
     override val inboxThreatBannerDesc = "Dicurigai penipuan phishing atau tautan berbahaya. Ketuk untuk menyaring hanya pesan ini."
     override val inboxThreatBannerBtn = "Lihat Pesan"
     override val inboxUnreadBadge = "Baru"
@@ -502,7 +534,7 @@ object IndonesianStrings : Strings {
     override val rulesTabKeywords = "Kata Kunci SMS"
     override val rulesTabPrefix = "Awalan (Prefix)"
     override val rulesSearchPlaceholder = "Cari nomor, awalan, atau label aturan..."
-    override val rulesSortTitle = "URUTKAN ATURAN"
+    override val rulesSortTitle = "Urutkan aturan"
     override val rulesResetFilter = "Reset Filter & Pencarian"
     override val rulesActiveCount: (Int) -> String = { count -> "$count aturan aktif" }
     override val rulesAddBtn = "Tambah Aturan"
@@ -541,7 +573,7 @@ object IndonesianStrings : Strings {
     override val logsFilterCalls = "Panggilan"
     override val logsFilterSms = "SMS"
     override val logsClearBtn = "Bersihkan"
-    override val logsSortTitle = "URUTKAN RIWAYAT"
+    override val logsSortTitle = "Urutkan riwayat"
     override val logsResetFilter = "Reset Filter & Pencarian"
     override val logsSearchPlaceholder = "Cari nomor, pengirim, atau alasan..."
     override val logsSearchNotFoundTitle = "Riwayat Tidak Ditemukan"
@@ -576,18 +608,18 @@ object IndonesianStrings : Strings {
 
     override val settingsTitle = "Pengaturan & Sistem"
     override val settingsSubtitle = "Tema antarmuka, bahasa, hak akses, dan privasi"
-    override val settingsSecTheme = "TEMA TAMPILAN"
+    override val settingsSecTheme = "Tampilan"
     override val settingsThemeVisualMode = "Mode Visual Aplikasi"
     override val settingsThemeVisualDesc = "Pilih tampilan cerah modern atau gelap pekat hemat baterai."
     override val settingsThemeSystem = "Sistem"
     override val settingsThemeLight = "Terang"
     override val settingsThemeDark = "Gelap"
-    override val settingsSecLanguage = "BAHASA APLIKASI / LANGUAGE"
+    override val settingsSecLanguage = "Bahasa"
     override val settingsLanguageTitle = "Pilih Bahasa / Language"
     override val settingsLanguageDesc = "Ubah bahasa tampilan aplikasi secara instan tanpa perlu restart."
-    override val settingsLangId = "🇮🇩 Bahasa Indonesia"
-    override val settingsLangEn = "🇬🇧 English"
-    override val settingsSecFilters = "FILTER & DETEKSI"
+    override val settingsLangId = "Bahasa Indonesia"
+    override val settingsLangEn = "English"
+    override val settingsSecFilters = "Filter & Deteksi"
     override val settingsForeignTitle = "Blokir Nomor Asing (+...)"
     override val settingsForeignDesc = "Tolak otomatis panggilan dari kode negara luar negeri selain +62."
     override val settingsSuspiciousLinksTitle = "Deteksi Tautan Mencurigakan di SMS"
@@ -596,7 +628,7 @@ object IndonesianStrings : Strings {
     override val settingsBlockPromoDesc = "Otomatis memblokir SMS iklan komersial, survei, diskon, dan penawaran broadcast (tsurvey, guardian, operator, dll)."
     override val settingsNotifyTitle = "Master Notifikasi Pemblokiran"
     override val settingsNotifyDesc = "Aktifkan/nonaktifkan pengiriman notifikasi dari aplikasi ini."
-    override val settingsSecNotificationControl = "PILIHAN NOTIFIKASI GRANULAR"
+    override val settingsSecNotificationControl = "Kontrol Notifikasi"
     override val settingsNotifyThreatTitle = "Notifikasi SMS Bahaya / Scam"
     override val settingsNotifyThreatDesc = "Tampilkan notifikasi saat ada SMS scam/phishing diblokir. Matikan agar diblokir senyap tanpa notif."
     override val settingsNotifyOtpTitle = "Notifikasi Kode OTP Resmi"
@@ -608,11 +640,11 @@ object IndonesianStrings : Strings {
     override val settingsTestBadgeTitle = "Uji Notifikasi & Lencana Icon"
     override val settingsTestBadgeDesc = "Kirim notifikasi simulasi untuk memunculkan badge titik/angka di icon aplikasi launcher."
     override val settingsTestBadgeBtn = "Uji Coba"
-    override val settingsTestBadgeSuccess = "Notifikasi uji coba dikirim! Cek bilah status dan icon di layar utama."
+    override val settingsTestBadgeSuccess = "Notifikasi uji coba dikirim. Cek bilah status dan icon di layar utama."
     override val settingsSystemBadgeTitle = "Setelan Lencana HP (HyperOS)"
     override val settingsSystemBadgeDesc = "Buka setelan sistem untuk memastikan opsi 'Lencana Notifikasi' aktif pada aplikasi ini."
     override val settingsSystemBadgeBtn = "Buka Setelan"
-    override val settingsSecPermissions = "STATUS HAK AKSES SISTEM"
+    override val settingsSecPermissions = "Hak Akses Sistem"
     override val settingsPermRole = "Call Screening Resmi"
     override val settingsPermRoleActive = "Aktif (Level Sistem)"
     override val settingsPermRoleMissing = "Belum Diberikan"
@@ -626,11 +658,11 @@ object IndonesianStrings : Strings {
     override val settingsPermDefaultSmsDesc = "Wajib aktif agar Android mengizinkan pemblokiran SMS di level sistem tanpa bocor ke Google Messages."
     override val settingsPermNotifAccess = "Akses Notifikasi (Sembunyikan Push Spam)"
     override val settingsPermNotifAccessDesc = "Agar notifikasi SMS spam/promo dari Google Messages atau Pesan bawaan otomatis dihapus sesuai pengaturan notifikasi di sini."
-    override val settingsSecTutorial = "PANDUAN & BANTUAN"
+    override val settingsSecTutorial = "Panduan & Bantuan"
     override val settingsTutorialTitle = "Panduan & Tutorial"
     override val settingsTutorialDesc = "Pelajari kembali strategi blokir dan izin sistem"
     override val settingsTutorialBtn = "Buka"
-    override val settingsSecBackup = "CADANGAN & PEMULIHAN"
+    override val settingsSecBackup = "Cadangan, Panduan & Aplikasi"
     override val settingsExportTitle = "Ekspor Aturan (JSON)"
     override val settingsExportDesc = "Cadangkan seluruh daftar aturan ke format teks JSON"
     override val settingsExportBtn = "Ekspor"
@@ -685,7 +717,7 @@ object IndonesianStrings : Strings {
     override val smsBlockSenderBtn = "Blokir Nomor Ini"
     override val smsDeleteBtn = "Hapus SMS"
     override val smsCopyTextBtn = "Salin Teks Pesan"
-    override val smsThreatWarning = "⚠️ Peringatan: Jangan pernah mengeklik tautan atau mengunduh file APK dari pesan yang mencurigakan!"
+    override val smsThreatWarning = "Peringatan: Jangan klik tautan atau unduh file APK dari pesan mencurigakan."
     override val smsReplyPlaceholder = "Ketik balasan SMS..."
     override val smsSendBtn = "Kirim"
     override val smsReplySentToast = "Pesan SMS berhasil dikirim"
@@ -695,29 +727,31 @@ object IndonesianStrings : Strings {
     override val backupSuccessTitle = "Cadangan Berhasil Dibuat"
     override val backupSuccessDesc = "Data aturan telah otomatis disalin ke clipboard ponsel Anda. Anda juga dapat menyalin atau menyimpan teks JSON di bawah ini:"
     override val backupCopyAgainBtn = "Salin Teks JSON"
-    override val backupCopiedToast = "Teks JSON disalin!"
+    override val backupCopiedToast = "Teks JSON disalin ke clipboard"
     override val importTitle = "Impor Aturan Pemblokiran"
     override val importPasteBtn = "Tempel dari Clipboard"
     override val importDesc = "Tempel teks cadangan JSON aturan pemblokiran Anda di bawah ini:"
     override val importReplaceCheckbox = "Gantikan seluruh aturan yang ada sekarang"
     override val importAppendCheckbox = "Tambahkan ke aturan yang sudah ada (Gabung)"
     override val importNowBtn = "Impor Sekarang"
-    override val importEmptyToast = "Teks JSON kosong!"
+    override val importEmptyToast = "Teks JSON masih kosong"
+    override val importDetectedCount: (Int) -> String = { count -> "$count aturan terdeteksi" }
+    override val importInvalidJson = "Format JSON array tidak valid"
 
-    override val notifCallBlockedTitle: (String) -> String = { number -> "🛡️ Panggilan Diblokir: $number" }
+    override val notifCallBlockedTitle: (String) -> String = { number -> "Panggilan Diblokir: $number" }
     override val notifCallBlockedReason: (String) -> String = { reason -> "Alasan: $reason" }
     override val notifCallBlockedBigText: (String, String) -> String = { number, reason -> "Panggilan dari $number berhasil digagalkan.\nAlasan: $reason" }
-    override val notifSmsScamTitle: (String) -> String = { sender -> "⚠️ SMS Penipuan/Spam: $sender" }
+    override val notifSmsScamTitle: (String) -> String = { sender -> "SMS Penipuan/Spam: $sender" }
     override val notifSmsScamReason: (String) -> String = { reason -> "Alasan: $reason" }
     override val notifSmsScamBigText: (String, String, String) -> String = { sender, reason, snippet -> "SMS dari $sender dicurigai sebagai penipuan.\nAlasan: $reason\n\nIsi: \"$snippet\"" }
 
-    override val toastRoleSuccess = "Aplikasi berhasil diatur sebagai Call Screening resmi!"
-    override val toastCopiedNumber = "Nomor berhasil disalin!"
-    override val toastCopiedText = "Teks berhasil disalin!"
+    override val toastRoleSuccess = "Aplikasi berhasil diatur sebagai Call Screening resmi"
+    override val toastCopiedNumber = "Nomor berhasil disalin"
+    override val toastCopiedText = "Teks berhasil disalin"
     override val toastCopiedOtp: (String) -> String = { otp -> "Kode OTP disalin: $otp" }
     override val toastRuleAdded = "Aturan berhasil ditambahkan"
     override val toastSmsDeleted: (Int) -> String = { count -> "$count SMS berhasil dihapus" }
-    override val toastImportSuccess: (Int) -> String = { count -> "$count aturan berhasil diimpor!" }
+    override val toastImportSuccess: (Int) -> String = { count -> "$count aturan berhasil diimpor" }
     override val toastImportFailed = "Gagal mengimpor: Format JSON tidak valid"
     override val toastPressBackAgainToExit = "Tekan sekali lagi untuk keluar"
 }
@@ -769,19 +803,34 @@ object EnglishStrings : Strings {
     override val onbModeSmartTitle = "Smart Mode (Rule-Based)"
     override val onbModeSmartDesc = "Only blocks numbers and keywords matching your custom rules (Blacklist, Area/Country Prefix, and SMS Keywords)."
     override val onbModeSmartBest = "Ideal if you frequently receive courier / delivery calls"
+    override val onbWhitelistTipTitle = "Whitelist & Scope Tip"
+    override val onbWhitelistTipDesc = "Save any courier or trusted number to Contacts to whitelist it automatically. This app protects Cellular Calls & SMS (WhatsApp/VoIP calls are unaffected)."
+
+    override val onbStepHistoryTitle = "Blocked Call History & SMS Vault"
+    override val onbStepHistorySubtitle = "Review every intercepted call and message with clear blocking reasons."
+    override val onbHistoryCard1Title = "Blocked Call Logs"
+    override val onbHistoryCard1Desc = "Every rejected caller is logged automatically in Logs. Tap any entry to inspect the reason, save to Contacts, call back, or add to Blacklist."
+    override val onbHistoryCard2Title = "SMS Quarantine & 1-Tap OTP"
+    override val onbHistoryCard2Desc = "Phishing SMS, dangerous APK links, and promos are isolated automatically while official OTP codes can be copied in one tap."
+    override val onbHistoryCard3Title = "Rule Evaluation Simulator"
+    override val onbHistoryCard3Desc = "Test any phone number or SMS body inside the Rules tab to preview whether it will be allowed or blocked."
 
     override val onbStep3Title = "Permissions & System Roles"
-    override val onbStep3Subtitle = "HardcorezBlocker requires 3 official Android permissions to act as an unyielding call and SMS shield."
+    override val onbStep3Subtitle = "HardcorezBlocker uses these official Android permissions to screen calls and filter SMS at the system level."
     override val onbPermRoleTitle = "Official Call Screening Role"
     override val onbPermRoleDesc = "Authorizes the Android system to intercept and drop spam calls before your device rings."
     override val onbPermContactsTitle = "Contacts Book (Read-Only)"
     override val onbPermContactsDesc = "Ensures legitimate calls from family, friends, and colleagues always pass through seamlessly."
     override val onbPermSmsTitle = "SMS Receive Access"
     override val onbPermSmsDesc = "Analyzes phishing links, delivery APK scams, and fraudulent keywords 100% locally."
+    override val onbPermDefaultSmsTitle = "Default SMS App Role"
+    override val onbPermDefaultSmsDesc = "Enables system-level interception of promo & scam SMS plus direct SMS composing and replies."
+    override val onbPermNotifAccessTitle = "Notification Access (Optional)"
+    override val onbPermNotifAccessDesc = "Hides spam/promo SMS push notifications from Google Messages according to your notification controls."
 
     override val dashHeaderSubtitle = "Spam Call & SMS Shield Active"
-    override val dashProtectionActive = "SHIELD ACTIVE"
-    override val dashProtectionInactive = "SHIELD PAUSED"
+    override val dashProtectionActive = "Shield Active"
+    override val dashProtectionInactive = "Shield Paused"
     override val dashDeviceProtected = "Device Fully Protected"
     override val dashProtectionPaused = "Protection Currently Paused"
     override val dashTapToDisable = "Tap to pause shield protection"
@@ -792,7 +841,7 @@ object EnglishStrings : Strings {
     override val dashDefaultSmsAlertTitle = "Default SMS App Not Set"
     override val dashDefaultSmsAlertDesc = "Set HardcorezBlocker as default SMS app so promotional & scam SMS (tsurvey, guardian ID, etc) are intercepted at system level."
     override val dashGrantDefaultSms = "Set Default SMS"
-    override val dashModeTitle = "ACTIVE PROTECTION MODE"
+    override val dashModeTitle = "Protection mode"
     override val dashModeHardcore = "Hardcore (Contacts Only)"
     override val dashModeHardcoreTitle = "Hardcore"
     override val dashModeHardcoreSub = "Contacts Only"
@@ -807,12 +856,12 @@ object EnglishStrings : Strings {
     override val dashStatBlockedSms = "SMS Quarantined"
     override val dashStatActiveRules = "Active Rules"
     override val dashStatWhitelist = "Contacts Passed"
-    override val dashQuickActions = "QUICK ACTIONS"
+    override val dashQuickActions = "Quick actions"
     override val dashActionAddRule = "Add Rule"
     override val dashActionCheckSms = "SMS Quarantine"
     override val dashActionTestNumber = "Test Rules"
     override val dashActionSystemStatus = "System Status"
-    override val dashRecentActivity = "RECENT ACTIVITY"
+    override val dashRecentActivity = "Recent activity"
     override val dashViewAll = "View All"
     override val dashNoRecentActivity = "No threat activity recorded yet"
     override val dashCallBlockedTag = "Call"
@@ -840,7 +889,7 @@ object EnglishStrings : Strings {
     override val inboxDeleteConfirmMsg = "Selected SMS messages will be permanently deleted from your device."
     override val inboxMarkAllRead = "Mark Read"
     override val toastAllRead = "All messages marked as read"
-    override val inboxThreatBannerTitle: (Int) -> String = { count -> "🚨 $count Threats & Scams Detected" }
+    override val inboxThreatBannerTitle: (Int) -> String = { count -> "$count threats detected" }
     override val inboxThreatBannerDesc = "Suspected phishing or unsafe links. Tap to isolate and review these messages."
     override val inboxThreatBannerBtn = "View Threats"
     override val inboxUnreadBadge = "New"
@@ -860,7 +909,7 @@ object EnglishStrings : Strings {
     override val rulesTabKeywords = "SMS Keywords"
     override val rulesTabPrefix = "Prefix Codes"
     override val rulesSearchPlaceholder = "Search number, prefix, or rule label..."
-    override val rulesSortTitle = "SORT RULES"
+    override val rulesSortTitle = "Sort rules"
     override val rulesResetFilter = "Reset Filter & Search"
     override val rulesActiveCount: (Int) -> String = { count -> "$count active rules" }
     override val rulesAddBtn = "Add Rule"
@@ -899,7 +948,7 @@ object EnglishStrings : Strings {
     override val logsFilterCalls = "Calls"
     override val logsFilterSms = "SMS"
     override val logsClearBtn = "Clear"
-    override val logsSortTitle = "SORT LOGS"
+    override val logsSortTitle = "Sort logs"
     override val logsResetFilter = "Reset Filter & Search"
     override val logsSearchPlaceholder = "Search number, sender, or reason..."
     override val logsSearchNotFoundTitle = "No Logs Found"
@@ -934,18 +983,18 @@ object EnglishStrings : Strings {
 
     override val settingsTitle = "Settings & System"
     override val settingsSubtitle = "App theme, language, permissions, and privacy"
-    override val settingsSecTheme = "APPEARANCE THEME"
+    override val settingsSecTheme = "Appearance"
     override val settingsThemeVisualMode = "App Visual Mode"
     override val settingsThemeVisualDesc = "Choose clean modern light mode or battery-saving dark mode."
     override val settingsThemeSystem = "System"
     override val settingsThemeLight = "Light"
     override val settingsThemeDark = "Dark"
-    override val settingsSecLanguage = "APP LANGUAGE / BAHASA"
+    override val settingsSecLanguage = "Language"
     override val settingsLanguageTitle = "App Language Selection"
     override val settingsLanguageDesc = "Change app display language instantly without restarting."
-    override val settingsLangId = "🇮🇩 Bahasa Indonesia"
-    override val settingsLangEn = "🇬🇧 English"
-    override val settingsSecFilters = "FILTERS & DETECTION"
+    override val settingsLangId = "Bahasa Indonesia"
+    override val settingsLangEn = "English"
+    override val settingsSecFilters = "Filters & Detection"
     override val settingsForeignTitle = "Block Foreign Numbers (+...)"
     override val settingsForeignDesc = "Automatically reject calls with foreign country codes other than +62."
     override val settingsSuspiciousLinksTitle = "Detect Suspicious Links in SMS"
@@ -954,7 +1003,7 @@ object EnglishStrings : Strings {
     override val settingsBlockPromoDesc = "Automatically block commercial ads, surveys, discounts, and broadcast promos (tsurvey, guardian, telco deals, etc)."
     override val settingsNotifyTitle = "Master Block Notifications"
     override val settingsNotifyDesc = "Enable or disable all notifications sent by this app."
-    override val settingsSecNotificationControl = "GRANULAR NOTIFICATION CONTROLS"
+    override val settingsSecNotificationControl = "Notification Controls"
     override val settingsNotifyThreatTitle = "Threat / Scam SMS Notification"
     override val settingsNotifyThreatDesc = "Show notification when scam/phishing SMS is blocked. Turn off for silent quarantine."
     override val settingsNotifyOtpTitle = "Official OTP SMS Notification"
@@ -966,11 +1015,11 @@ object EnglishStrings : Strings {
     override val settingsTestBadgeTitle = "Test Notification & App Badge"
     override val settingsTestBadgeDesc = "Send a test notification to trigger the dot/number badge on the launcher app icon."
     override val settingsTestBadgeBtn = "Test"
-    override val settingsTestBadgeSuccess = "Test notification sent! Check status bar and home screen icon."
+    override val settingsTestBadgeSuccess = "Test notification sent. Check status bar and home screen icon."
     override val settingsSystemBadgeTitle = "System Badge Settings (HyperOS)"
     override val settingsSystemBadgeDesc = "Open system settings to verify 'Notification Badges' is enabled for this app."
     override val settingsSystemBadgeBtn = "Open Settings"
-    override val settingsSecPermissions = "SYSTEM PERMISSIONS STATUS"
+    override val settingsSecPermissions = "System Permissions"
     override val settingsPermRole = "Official Call Screening"
     override val settingsPermRoleActive = "Active (System Level)"
     override val settingsPermRoleMissing = "Not Granted"
@@ -984,11 +1033,11 @@ object EnglishStrings : Strings {
     override val settingsPermDefaultSmsDesc = "Required for Android to intercept incoming SMS at system level before Google Messages displays them."
     override val settingsPermNotifAccess = "Notification Access (Hide Spam Push)"
     override val settingsPermNotifAccessDesc = "Lets the app remove spam/promo SMS notifications posted by Google Messages or the stock Messages app, following your notification settings."
-    override val settingsSecTutorial = "GUIDE & HELP"
+    override val settingsSecTutorial = "Guide & Help"
     override val settingsTutorialTitle = "Guide & Tutorial"
     override val settingsTutorialDesc = "Review blocking strategies and system permissions"
     override val settingsTutorialBtn = "Open"
-    override val settingsSecBackup = "BACKUP & RESTORE"
+    override val settingsSecBackup = "Backup, Guide & App"
     override val settingsExportTitle = "Export Rules (JSON)"
     override val settingsExportDesc = "Backup all rules to JSON text format"
     override val settingsExportBtn = "Export"
@@ -1043,7 +1092,7 @@ object EnglishStrings : Strings {
     override val smsBlockSenderBtn = "Block This Number"
     override val smsDeleteBtn = "Delete SMS"
     override val smsCopyTextBtn = "Copy Message Text"
-    override val smsThreatWarning = "⚠️ Warning: Never click links or download APK files from suspicious messages!"
+    override val smsThreatWarning = "Warning: Do not click links or download APK files from suspicious messages."
     override val smsReplyPlaceholder = "Type SMS reply..."
     override val smsSendBtn = "Send"
     override val smsReplySentToast = "SMS message sent successfully"
@@ -1053,29 +1102,31 @@ object EnglishStrings : Strings {
     override val backupSuccessTitle = "Backup Created Successfully"
     override val backupSuccessDesc = "Rule data has been automatically copied to your clipboard. You can also copy or save the JSON text below:"
     override val backupCopyAgainBtn = "Copy JSON Text"
-    override val backupCopiedToast = "JSON text copied to clipboard!"
+    override val backupCopiedToast = "JSON text copied to clipboard"
     override val importTitle = "Import Rules Backup"
     override val importPasteBtn = "Paste Clipboard"
     override val importDesc = "Paste your rules JSON backup text below:"
     override val importReplaceCheckbox = "Replace all existing rules"
     override val importAppendCheckbox = "Append to existing rules (Merge)"
     override val importNowBtn = "Import Now"
-    override val importEmptyToast = "JSON text is empty!"
+    override val importEmptyToast = "JSON text is empty"
+    override val importDetectedCount: (Int) -> String = { count -> "$count rules detected" }
+    override val importInvalidJson = "Invalid JSON array format"
 
-    override val notifCallBlockedTitle: (String) -> String = { number -> "🛡️ Call Blocked: $number" }
+    override val notifCallBlockedTitle: (String) -> String = { number -> "Call Blocked: $number" }
     override val notifCallBlockedReason: (String) -> String = { reason -> "Reason: $reason" }
     override val notifCallBlockedBigText: (String, String) -> String = { number, reason -> "Call from $number was successfully blocked.\nReason: $reason" }
-    override val notifSmsScamTitle: (String) -> String = { sender -> "⚠️ Scam/Spam SMS: $sender" }
+    override val notifSmsScamTitle: (String) -> String = { sender -> "Scam/Spam SMS: $sender" }
     override val notifSmsScamReason: (String) -> String = { reason -> "Reason: $reason" }
     override val notifSmsScamBigText: (String, String, String) -> String = { sender, reason, snippet -> "SMS from $sender is suspected as fraud.\nReason: $reason\n\nContent: \"$snippet\"" }
 
-    override val toastRoleSuccess = "App successfully set as official Call Screening!"
-    override val toastCopiedNumber = "Number copied to clipboard!"
-    override val toastCopiedText = "Message text copied!"
+    override val toastRoleSuccess = "App successfully set as official Call Screening"
+    override val toastCopiedNumber = "Number copied to clipboard"
+    override val toastCopiedText = "Message text copied"
     override val toastCopiedOtp: (String) -> String = { otp -> "OTP code copied: $otp" }
     override val toastRuleAdded = "Rule added successfully"
     override val toastSmsDeleted: (Int) -> String = { count -> "$count SMS deleted successfully" }
-    override val toastImportSuccess: (Int) -> String = { count -> "$count rules imported successfully!" }
+    override val toastImportSuccess: (Int) -> String = { count -> "$count rules imported successfully" }
     override val toastImportFailed = "Failed to import: Invalid JSON format"
     override val toastPressBackAgainToExit = "Press back again to exit"
 }

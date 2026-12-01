@@ -30,14 +30,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Contacts
 import androidx.compose.material.icons.filled.FilterAlt
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MarkChatRead
+import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.PhoneDisabled
+import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -63,11 +67,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hardcorezblocker.app.R
+import com.hardcorezblocker.app.ui.theme.DangerRed
 import com.hardcorezblocker.app.ui.theme.DarkBackground
 import com.hardcorezblocker.app.ui.theme.DarkBorder
 import com.hardcorezblocker.app.ui.theme.DarkSurfaceElevated
 import com.hardcorezblocker.app.ui.theme.DarkSurfaceVariant
 import com.hardcorezblocker.app.ui.theme.PrimaryBlue
+import com.hardcorezblocker.app.ui.theme.PromoPurple
 import com.hardcorezblocker.app.ui.theme.ShieldActive
 import com.hardcorezblocker.app.ui.theme.TextMuted
 import com.hardcorezblocker.app.ui.theme.TextPrimary
@@ -82,7 +88,7 @@ fun OnboardingScreen(
 ) {
     val strings = LocalAppStrings.current
     var currentStep by remember { mutableIntStateOf(0) }
-    val totalSteps = 3
+    val totalSteps = 4
 
     BackHandler {
         if (currentStep > 0) {
@@ -156,7 +162,8 @@ fun OnboardingScreen(
                     when (step) {
                         0 -> StepWelcome()
                         1 -> StepModes()
-                        2 -> StepPermissions()
+                        2 -> StepHistoryAndTools()
+                        3 -> StepPermissions()
                     }
                 }
             }
@@ -170,19 +177,18 @@ fun OnboardingScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp),
-                    horizontalArrangement = Arrangement.Center,
+                        .padding(bottom = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     repeat(totalSteps) { idx ->
-                        val isCurrent = idx == currentStep
+                        val isFilled = idx <= currentStep
                         Box(
                             modifier = Modifier
-                                .padding(horizontal = 4.dp)
-                                .height(6.dp)
-                                .width(if (isCurrent) 22.dp else 6.dp)
-                                .clip(CircleShape)
-                                .background(if (isCurrent) PrimaryBlue else DarkBorder)
+                                .weight(1f)
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(if (isFilled) PrimaryBlue else DarkBorder)
                         )
                     }
                 }
@@ -338,12 +344,12 @@ private fun StepModes() {
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, ShieldActive.copy(alpha = 0.4f), RoundedCornerShape(14.dp))
+                .border(1.dp, ShieldActive.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
@@ -398,12 +404,12 @@ private fun StepModes() {
 
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, DarkBorder, RoundedCornerShape(14.dp))
+                .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
@@ -451,6 +457,65 @@ private fun StepModes() {
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        FeatureItem(
+            icon = Icons.Default.Contacts,
+            iconTint = PrimaryBlue,
+            title = strings.onbWhitelistTipTitle,
+            description = strings.onbWhitelistTipDesc
+        )
+    }
+}
+
+@Composable
+private fun StepHistoryAndTools() {
+    val strings = LocalAppStrings.current
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = 16.dp)
+    ) {
+        Text(
+            text = strings.onbStepHistoryTitle,
+            color = TextPrimary,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            text = strings.onbStepHistorySubtitle,
+            color = TextSecondary,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(top = 4.dp, bottom = 18.dp)
+        )
+
+        FeatureItem(
+            icon = Icons.Default.History,
+            iconTint = DangerRed,
+            title = strings.onbHistoryCard1Title,
+            description = strings.onbHistoryCard1Desc
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        FeatureItem(
+            icon = Icons.Default.MarkChatRead,
+            iconTint = PrimaryBlue,
+            title = strings.onbHistoryCard2Title,
+            description = strings.onbHistoryCard2Desc
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        FeatureItem(
+            icon = Icons.Default.Science,
+            iconTint = ShieldActive,
+            title = strings.onbHistoryCard3Title,
+            description = strings.onbHistoryCard3Desc
+        )
     }
 }
 
@@ -498,8 +563,17 @@ private fun StepPermissions() {
         PermissionGuideItem(
             icon = Icons.AutoMirrored.Filled.Chat,
             iconTint = ShieldActive,
-            title = strings.onbPermSmsTitle,
-            reason = strings.onbPermSmsDesc
+            title = strings.onbPermDefaultSmsTitle,
+            reason = strings.onbPermDefaultSmsDesc
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        PermissionGuideItem(
+            icon = Icons.Default.NotificationsOff,
+            iconTint = PromoPurple,
+            title = strings.onbPermNotifAccessTitle,
+            reason = strings.onbPermNotifAccessDesc
         )
     }
 }
@@ -513,19 +587,19 @@ private fun FeatureItem(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
+            .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(iconTint.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -565,13 +639,13 @@ private fun PermissionGuideItem(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = DarkSurfaceElevated),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
+            .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.Top
         ) {
             Box(
