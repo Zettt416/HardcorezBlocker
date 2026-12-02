@@ -120,22 +120,52 @@ HardcorezBlocker
 
 ### Langkah Kompilasi & Instalasi:
 
-1. **Build Debug APK**:
+1. **Clone Repositori**:
+   ```powershell
+   git clone https://github.com/Zettt416/HardcorezBlocker.git
+   Set-Location HardcorezBlocker
+   ```
+
+2. **Build Debug APK**:
    ```powershell
    .\gradlew.bat assembleDebug
    ```
    *File output:* `app/build/outputs/apk/debug/app-debug.apk`
 
-2. **Build Release APK Produksi (Tertandatangani)**:
+3. **Build Release APK Produksi (Tertandatangani)**:
    ```powershell
    .\gradlew.bat assembleRelease
    ```
-   *File APK rilis:* `release/HardcorezBlocker.apk`
+   *Output standar Gradle:* `app\build\outputs\apk\release\app-release.apk` (tersedia juga di `release/HardcorezBlocker.apk`).
 
-3. **Instal ke Perangkat via ADB**:
+4. **Instal ke Perangkat via ADB**:
    ```powershell
    adb install -r release/HardcorezBlocker.apk
    ```
+
+---
+
+## 📦 Unduh / APK / Rilis
+
+- **Rilis GitHub:** Belum ada tag GitHub Releases yang dipublikasikan.
+- **APK Siap Pasang di Repo:** [release/HardcorezBlocker.apk](release/HardcorezBlocker.apk?raw=true) (`v1.0.4`).
+- **OS Minimal:** Android 10+ (API 29).
+- **Catatan instalasi:** Jika memasang APK secara *sideload* di Android, aktifkan izin **Instal aplikasi tidak dikenal** (*unknown sources*) di pengaturan perangkat atau pasang lewat ADB.
+
+---
+
+## 🧪 Pengujian & Quality Check
+
+```powershell
+.\gradlew.bat testDebugUnitTest lintDebug
+```
+
+---
+
+## 🏷️ Versioning
+
+Menggunakan Semantic Versioning (`vMAJOR.MINOR.PATCH`):
+- Versi aktif di `app/build.gradle.kts`: **`v1.0.4`** (`versionName: "1.0.4"`, `versionCode: 5`).
 
 ---
 

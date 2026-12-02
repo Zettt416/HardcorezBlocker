@@ -120,22 +120,52 @@ HardcorezBlocker
 
 ### Steps to Compile & Install:
 
-1. **Build Debug APK**:
+1. **Clone Repository**:
+   ```powershell
+   git clone https://github.com/Zettt416/HardcorezBlocker.git
+   Set-Location HardcorezBlocker
+   ```
+
+2. **Build Debug APK**:
    ```powershell
    .\gradlew.bat assembleDebug
    ```
    *Output binary:* `app/build/outputs/apk/debug/app-debug.apk`
 
-2. **Build Signed Release APK**:
+3. **Build Signed Release APK**:
    ```powershell
    .\gradlew.bat assembleRelease
    ```
-   *Release binary:* `release/HardcorezBlocker.apk`
+   *Standard Gradle output:* `app\build\outputs\apk\release\app-release.apk` (also copied/provided at `release/HardcorezBlocker.apk`).
 
-3. **Install onto Connected Device via ADB**:
+4. **Install onto Connected Device via ADB**:
    ```powershell
    adb install -r release/HardcorezBlocker.apk
    ```
+
+---
+
+## 📦 Download / APK / Releases
+
+- **GitHub Releases:** No GitHub Releases tag has been published yet.
+- **Prebuilt APK in Repo:** [release/HardcorezBlocker.apk](release/HardcorezBlocker.apk?raw=true) (`v1.0.4`).
+- **Minimum OS:** Android 10+ (API 29).
+- **Installation note:** When sideloading the APK on Android, enable **Install unknown apps** (*unknown sources*) in system settings or install via ADB.
+
+---
+
+## 🧪 Testing & Quality Check
+
+```powershell
+.\gradlew.bat testDebugUnitTest lintDebug
+```
+
+---
+
+## 🏷️ Versioning
+
+Follows Semantic Versioning (`vMAJOR.MINOR.PATCH`):
+- Active version in `app/build.gradle.kts`: **`v1.0.4`** (`versionName: "1.0.4"`, `versionCode: 5`).
 
 ---
 
